@@ -12,6 +12,8 @@
 # *******************************************************************************
 load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
 
+exports_files(["build_image.sh"])
+
 genrule(
     name = "extract-fastdev-image",
     srcs = ["@eb_corbos_toolkit_fastdev_archive//file"],

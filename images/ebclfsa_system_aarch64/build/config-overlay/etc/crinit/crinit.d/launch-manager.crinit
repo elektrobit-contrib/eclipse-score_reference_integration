@@ -1,0 +1,7 @@
+NAME = launch-manager
+
+COMMAND = /usr/bin/start-launch-manager.sh
+
+RESPAWN = YES
+DEPENDS = ""
+RESPAWN_RETRIES = 3

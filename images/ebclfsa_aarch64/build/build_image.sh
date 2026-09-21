@@ -91,6 +91,9 @@ qemu-system-aarch64 -m 2048 -cpu cortex-a53 -machine virt \
      > "$WORKING_DIR/qemu_deployment.log" \
     &
 
+# Cleanup old SSH keys
+ssh-keygen -f '/home/vscode/.ssh/known_hosts' -R '[localhost]:2222' || true
+
 # Wait for QEMU to be accessible via SSH
 for i in {1..60}; do
     if sshpass -p linux ssh -o StrictHostKeyChecking=no -o ConnectTimeout=1 -p 2222 root@localhost true 2>/dev/null; then

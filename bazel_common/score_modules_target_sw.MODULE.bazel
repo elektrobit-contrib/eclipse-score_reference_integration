@@ -71,8 +71,8 @@ git_override(
 bazel_dep(name = "score_lifecycle")
 git_override(
     module_name = "score_lifecycle",
-    commit = "85da2168328d17a3cf53791ebf93534e5ed921fc",
-    remote = "https://github.com/eclipse-score/lifecycle.git",
+    commit = "4cab6a7ff439802e1cd1c29e3e82e6b4d51399fe",
+    remote = "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_lifecycle.git",
 )
 
 bazel_dep(name = "score_logging")

@@ -107,7 +107,7 @@
                 "hash": "394b232a8db7fb77db0ff16e9c26ec31c7759efd"
             },
             "score_lifecycle": {
-                "repo": "https://github.com/eclipse-score/lifecycle.git",
+                "repo": "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_lifecycle.git",
                 "metadata": {
                     "code_root_path": "//score/...",
                     "extra_test_config": [],
@@ -115,7 +115,7 @@
                         "//score/health_monitor/src/rust:miri_tests"
                     ]
                 },
-                "hash": "85da2168328d17a3cf53791ebf93534e5ed921fc"
+                "hash": "4cab6a7ff439802e1cd1c29e3e82e6b4d51399fe"
             },
             "score_logging": {
                 "repo": "https://github.com/eclipse-score/logging.git",
