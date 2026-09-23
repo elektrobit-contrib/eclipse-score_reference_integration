@@ -18,6 +18,28 @@ alias(
     visibility = ["//visibility:public"],
 )
 
+filegroup(
+    name = "kernel",
+    srcs = [
+        "//images/ebclfsa_system_aarch64/build:ebcl-qemuarm64-deployed/fastdev-trixie-ebclfsa-ebcl-qemuarm64-vmlinux",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "rootfs",
+    srcs = [
+        "//images/ebclfsa_system_aarch64/build:ebcl-qemuarm64-deployed/fastdev-trixie-ebclfsa-ebcl-qemuarm64.wic",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "qemu_config",
+    srcs = ["qemu_config.json"],
+    visibility = ["//visibility:public"],
+)
+
 sh_binary(
     name = "run",
     srcs = [

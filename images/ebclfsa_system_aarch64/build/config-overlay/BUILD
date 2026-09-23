@@ -12,5 +12,6 @@
 # *******************************************************************************
 exports_files([
     "etc/crinit/crinit.d/launch-manager.crinit",
+    "etc/config/network",
     "usr/bin/start-launch-manager.sh",
 ])

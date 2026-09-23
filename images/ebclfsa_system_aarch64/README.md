@@ -13,7 +13,7 @@ bazel run --lockfile_mode=error --config=eb-aarch64 //images/ebclfsa_system_aarc
 SSH into it using
 
 ```bash
-sshpass -p linux ssh -p 2222 root@localhost
+ssh -p 2222 root@localhost
 ```
 
 ## Validation

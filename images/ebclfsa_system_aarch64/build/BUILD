@@ -55,6 +55,16 @@ pkg_tar(
     package_dir = "/",
 )
 
+pkg_tar(
+    name = "network_config_tar",
+    srcs = [
+        "//images/ebclfsa_system_aarch64/build/config-overlay:etc/config/network",
+    ],
+    mode = "0644",
+    package_dir = "/etc/config",
+    visibility = ["//visibility:public"],
+)
+
 genrule(
     name = "system-image",
     srcs = [
@@ -62,6 +72,7 @@ genrule(
         ":crinit_config_tar",
         ":launch_manager_config_tar",
         ":launch_manager_script_tar",
+        ":network_config_tar",
         ":system_pkg_tar",
         "//images/ebclfsa_aarch64/build:build_image.sh",
     ],
@@ -69,6 +80,6 @@ genrule(
         "ebcl-qemuarm64-deployed/fastdev-trixie-ebclfsa-ebcl-qemuarm64.wic",
         "ebcl-qemuarm64-deployed/fastdev-trixie-ebclfsa-ebcl-qemuarm64-vmlinux",
     ],
-    cmd = "$(location //images/ebclfsa_aarch64/build:build_image.sh) $(RULEDIR) $(RULEDIR)/ebcl-qemuarm64 $(RULEDIR)/ebcl-qemuarm64-deployed $(location :system_pkg_tar) $(location :crinit_config_tar) $(location :launch_manager_config_tar) $(location :launch_manager_script_tar)",
+    cmd = "$(location //images/ebclfsa_aarch64/build:build_image.sh) $(RULEDIR) $(RULEDIR)/ebcl-qemuarm64 $(RULEDIR)/ebcl-qemuarm64-deployed $(location :system_pkg_tar) $(location :crinit_config_tar) $(location :launch_manager_config_tar) $(location :launch_manager_script_tar) $(location :network_config_tar)",
     visibility = ["//visibility:public"],
 )

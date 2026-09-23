@@ -44,7 +44,7 @@ CPU="cortex-a53"
 SMP="8"
 MEM="4G"
 DISK_ARGS="-device virtio-blk-device,drive=vd0 -drive if=none,format=raw,file=${IMAGE},id=vd0"
-NETWORK_ARGS="-netdev user,id=net0,net=192.168.7.0/24,dhcpstart=192.168.7.2,dns=192.168.7.3,host=192.168.7.5,hostfwd=tcp::2222-:22,hostfwd=tcp::3333-:3333 -device virtio-net-device,netdev=net0 "
+NETWORK_ARGS="-netdev user,id=net0,hostfwd=tcp::2222-:22,hostfwd=tcp::3333-:3333 -device virtio-net-device,netdev=net0 "
 
 if ! command -v qemu-system-aarch64 > /dev/null; then
     echo "Please install qemu-system-aarch64"

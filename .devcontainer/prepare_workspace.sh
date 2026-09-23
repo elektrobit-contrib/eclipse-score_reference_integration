@@ -17,6 +17,9 @@ set -euo pipefail
 sudo apt update
 sudo apt install -y pipx
 
+# Used for integration testing of Ebclfsa system
+sudo apt install -y qemu-utils iputils-ping
+
 # Install gita
 pipx ensurepath
 pipx install gita

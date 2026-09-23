@@ -187,7 +187,7 @@
             },
             "score_itf": {
                 "repo": "https://github.com/eclipse-score/itf.git",
-                "hash": "802e0186d373e0d9d67c1c9ccb1ea08952c7ad06"
+                "hash": "38ae9a3dd98ccc7434e1f8b57ca4a3d2bac82e2f"
             },
             "score_someip_gateway": {
                 "repo": "https://github.com/eclipse-score/inc_someip_gateway.git",
