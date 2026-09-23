@@ -28,6 +28,13 @@ git_override(
     remote = "https://github.com/eclipse-score/itf.git",
 )
 
+bazel_dep(name = "score_someip_gateway")
+git_override(
+    module_name = "score_someip_gateway",
+    commit = "10473f32a2cc4469a7351ceabea126345e4073ac",
+    remote = "https://github.com/eclipse-score/inc_someip_gateway.git",
+)
+
 bazel_dep(name = "score_tooling")
 git_override(
     module_name = "score_tooling",

@@ -31,6 +31,8 @@ score_pkg_bundle(
         "@score_lifecycle//score/launch_manager:launch_manager",
         "@score_lifecycle//examples/cpp_supervised_app",
         "@score_lifecycle//examples/control_application:control_daemon",
+        "@score_someip_gateway//score/gatewayd",
+        "@score_someip_gateway//score/someipd",
     ],
     custom_layout = {
         ":system_configs": "etc/",

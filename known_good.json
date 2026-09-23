@@ -189,6 +189,13 @@
                 "repo": "https://github.com/eclipse-score/itf.git",
                 "hash": "802e0186d373e0d9d67c1c9ccb1ea08952c7ad06"
             },
+            "score_someip_gateway": {
+                "repo": "https://github.com/eclipse-score/inc_someip_gateway.git",
+                "bazel_patches": [
+                    "//patches/someip_gateway:001-disable-static-linking-for-shared-serializer.patch"
+                ],
+                "hash": "10473f32a2cc4469a7351ceabea126345e4073ac"
+            },
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",
                 "docs": false,
