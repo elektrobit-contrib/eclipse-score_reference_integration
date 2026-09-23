@@ -25,7 +25,10 @@ genrule(
 
 pkg_tar(
     name = "system_pkg_tar",
-    srcs = ["//images/ebclfsa_system_aarch64/system:system_pkg_files"],
+    srcs = [
+        "//images/ebclfsa_system_aarch64/system:system_pkg_files",
+        "//images/ebclfsa_system_aarch64/system:vsomeip_libs_pkg_files",
+    ],
     package_dir = "/system",
     mode = "0755",
     visibility = ["//visibility:public"],

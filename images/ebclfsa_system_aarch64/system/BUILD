@@ -10,6 +10,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
+load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
 load("@score_lifecycle//:defs.bzl", "launch_manager_config")
 load("//bazel_common:bundlers.bzl", "score_pkg_bundle")
 
@@ -17,6 +18,16 @@ launch_manager_config(
     name = "system_configs",
     config = ":launch_manager_config.json",
     flatbuffer_out_dir = "etc",
+)
+
+# someipd dynamically links/loads the vsomeip shared libraries at runtime; ship
+# them so they can be found via LD_LIBRARY_PATH.
+pkg_files(
+    name = "vsomeip_libs_pkg_files",
+    srcs = ["@@score_someip_gateway++_repo_rules3+vsomeip//:vsomeip"],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "lib",
+    visibility = ["//visibility:public"],
 )
 
 filegroup(
@@ -37,6 +48,9 @@ score_pkg_bundle(
     custom_layout = {
         ":system_configs": "etc/",
         "//showcases/simple_lifecycle/configs:logging.json": "etc/logging.json",
+        # gatewayd dynamically loads this serializer plugin at runtime; ship it so
+        # it can be found via LD_LIBRARY_PATH.
+        "@score_someip_gateway//score/serializer:null_serializer": "lib/score_com_serializer.so",
     },
     package_dir = "system",
 )
