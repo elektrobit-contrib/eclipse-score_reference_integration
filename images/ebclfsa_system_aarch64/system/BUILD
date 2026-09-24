@@ -51,6 +51,10 @@ score_pkg_bundle(
         # gatewayd dynamically loads this serializer plugin at runtime; ship it so
         # it can be found via LD_LIBRARY_PATH.
         "@score_someip_gateway//score/serializer:null_serializer": "lib/score_com_serializer.so",
+        # vsomeip runtime configuration read via the VSOMEIP_CONFIGURATION env var.
+        ":vsomeip.json": "etc/vsomeip.json",
+        # someipd routing configuration, passed via --configuration.
+        "@score_someip_gateway//score/config:config_file": "etc/mw_someip_config.bin",
     },
     package_dir = "system",
 )
