@@ -79,12 +79,31 @@
                     "IDENTIFIER": "cpp_supervised_app"
                 }
             }
+        },
+        "someipd": {
+            "description": "SOME/IP daemon",
+            "component_properties": {
+                "binary_name": "someipd",
+                "application_profile": {
+                    "application_type": "Native"
+                },
+                "process_arguments": [
+                    "--configuration",
+                    "/system/data/system/etc/mw_someip_config.bin"
+                ]
+            },
+            "deployment_config": {
+                "environmental_variables": {
+                    "LD_LIBRARY_PATH": "/system/lib",
+                    "VSOMEIP_CONFIGURATION": "/system/data/system/etc/vsomeip.json"
+                }
+            }
         }
     },
     "run_targets": {
         "Startup": {
             "description": "Start the supervised C++ application",
-            "depends_on": ["cpp_supervised_app", "state_manager"]
+            "depends_on": ["cpp_supervised_app", "state_manager", "someipd"]
         }
     },
     "initial_run_target": "Startup",

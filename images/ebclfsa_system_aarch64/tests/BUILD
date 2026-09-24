@@ -30,4 +30,5 @@ py_itf_test(
     plugins = [
         "@score_itf//score/itf/plugins:qemu_plugin",
     ],
+    tags = ["exclusive"],
 )

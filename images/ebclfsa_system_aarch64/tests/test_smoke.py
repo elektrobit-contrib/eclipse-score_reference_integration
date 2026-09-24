@@ -11,8 +11,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-import time
-
 
 def test_launch_manager_is_running(target):
     exit_code, output = target.execute("pidof launch_manager")
@@ -50,21 +48,7 @@ def test_someipd_help(target):
     assert b"Syntax: someipd" in output, f"someipd --help did not print help text: {output}"
 
 
-def test_someipd_stays_running(target):
-    process = target.execute_async(
-        "env",
-        args=[
-            "LD_LIBRARY_PATH=/system/lib",
-            "VSOMEIP_CONFIGURATION=/system/data/system/etc/vsomeip.json",
-            "/system/bin/someipd",
-            "--configuration",
-            "/system/data/system/etc/mw_someip_config.bin",
-        ],
-    )
-    try:
-        time.sleep(1)  # give someipd time to start and check it does not crash immediately
-        assert process.is_running(), process.get_output()
-    finally:
-        # The async process handle's PID tracking is unreliable for wrapped shell
-        # commands (env ... someipd), so terminate someipd by name instead.
-        target.execute("pkill -9 -f /system/bin/someipd")
+def test_someipd_is_running(target):
+    exit_code, output = target.execute("pidof someipd")
+
+    assert exit_code == 0, f"someipd is not running: {output}"
