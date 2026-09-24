@@ -15,9 +15,7 @@ load("@score_itf//:defs.bzl", "py_itf_test")
 py_itf_test(
     name = "itf",
     srcs = [
-        "test_gatewayd.py",
-        "test_launch_manager.py",
-        "test_someipd.py",
+        "test_smoke.py",
     ],
     args = [
         "--qemu-config=$(location //images/ebclfsa_system_aarch64:qemu_config)",
