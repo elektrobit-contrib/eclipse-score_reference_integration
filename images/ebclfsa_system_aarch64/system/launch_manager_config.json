@@ -98,6 +98,25 @@
                     "VSOMEIP_CONFIGURATION": "/system/data/system/etc/vsomeip.json"
                 }
             }
+        },
+        "kill_launch_manager": {
+            "description": "One-shot component that terminates the Launch Manager itself",
+            "component_properties": {
+                "binary_name": "killall",
+                "application_profile": {
+                    "application_type": "Native",
+                    "is_self_terminating": true
+                },
+                "process_arguments": [
+                    "launch_manager"
+                ],
+                "ready_condition": {
+                    "process_state": "Terminated"
+                }
+            },
+            "deployment_config": {
+                "bin_dir": "/usr/bin"
+            }
         }
     },
     "run_targets": {
@@ -111,8 +130,10 @@
         "evaluation_cycle": 0.5
     },
     "fallback_run_target": {
-        "description": "Stop the supervised application",
-        "depends_on": [],
+        "description": "Stop the supervised application and shut down the Launch Manager",
+        "depends_on": [
+            "kill_launch_manager"
+        ],
         "transition_timeout": 1.5
     }
 }
