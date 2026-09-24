@@ -23,3 +23,9 @@ Search in the console logs of the `bazel run` command for messages containing `E
 After startup the watchdog prints every 1000 triggers its status, which happens roughly once every minute.
 
 Validate that `launch_manager`, `cpp_supervised_app`, and `control_daemon` are all running by using commands like `ps aux` or `top` within the SSH session.
+
+Or just run the ITF tests:
+
+```bash
+bazel test --config=eb-aarch64 //images/ebclfsa_system_aarch64/...
+```
