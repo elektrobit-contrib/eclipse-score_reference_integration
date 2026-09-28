@@ -47,6 +47,7 @@ pkg_tar(
     name = "launch_manager_script_tar",
     srcs = [
         "//images/ebclfsa_system_aarch64/build/config-overlay:usr/bin/start-launch-manager.sh",
+        "//images/ebclfsa_system_aarch64/build/config-overlay:usr/bin/stop-ut-server-heartbeat.sh",
     ],
     mode = "0755",
     package_dir = "/usr/bin",
