@@ -2,7 +2,7 @@
     "schema_version": 1,
     "defaults": {
         "deployment_config": {
-            "bin_dir": "/system/bin/",
+            "bin_dir": "/system/bin",
             "ready_recovery_action": {
                 "restart": {
                     "number_of_attempts": 1,
