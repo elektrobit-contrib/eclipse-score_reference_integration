@@ -27,14 +27,12 @@ git_override(
     commit = "38ae9a3dd98ccc7434e1f8b57ca4a3d2bac82e2f",
     remote = "https://github.com/eclipse-score/itf.git",
 )
-
-bazel_dep(name = "score_someip_gateway")
-git_override(
-    module_name = "score_someip_gateway",
-    commit = "10473f32a2cc4469a7351ceabea126345e4073ac",
-    remote = "https://github.com/eclipse-score/inc_someip_gateway.git",
-)
-
+# bazel_dep(name = "score_someip_gateway")
+# git_override(
+#     module_name = "score_someip_gateway",
+#     commit = "10473f32a2cc4469a7351ceabea126345e4073ac",
+#     remote = "https://github.com/eclipse-score/inc_someip_gateway.git",
+# )
 bazel_dep(name = "score_tooling")
 git_override(
     module_name = "score_tooling",
@@ -88,6 +86,6 @@ git_override(
 bazel_dep(name = "score_bazel_cpp_toolchains")
 git_override(
     module_name = "score_bazel_cpp_toolchains",
-    commit = "bd12c5344053f842fae4623dada5716dfb43e61d",
-    remote = "https://github.com/eclipse-score/bazel_cpp_toolchains.git",
+    commit = "03cb3c50be8a4af422adcf5055e30f3e2971601c",
+    remote = "https://github.com/elektrobit-contrib/eclipse-score_bazel_cpp_toolchains.git",
 )

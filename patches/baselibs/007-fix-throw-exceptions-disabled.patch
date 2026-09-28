@@ -1,0 +1,19 @@
+diff --git a/score/language/safecpp/string_view/null_termination_violation_policies.h b/score/language/safecpp/string_view/null_termination_violation_policies.h
+--- a/score/language/safecpp/string_view/null_termination_violation_policies.h
++++ b/score/language/safecpp/string_view/null_termination_violation_policies.h
+@@ -90,8 +90,15 @@ class null_termination_violation_policies
+         ///       of their specific use case(s) as well as requirement(s)!
+         [[noreturn]] void operator()(const char* reason) const
+         {
++#if defined(__cpp_exceptions)
+             // NOLINTNEXTLINE(score-no-exceptions) see above justification
+             throw ExceptionType{reason};
++#else
++            // Exceptions are disabled for this build (-fno-exceptions); this template is still
++            // parsed even when unused, so fall back to abort() to keep [[noreturn]] semantics.
++            static_cast<void>(reason);
++            std::abort();
++#endif
+         }
+     };
+ 

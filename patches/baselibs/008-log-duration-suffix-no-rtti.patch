@@ -1,0 +1,167 @@
+diff --git a/score/mw/log/log_common.h b/score/mw/log/log_common.h
+index 8c06961..b333632 100644
+--- a/score/mw/log/log_common.h
++++ b/score/mw/log/log_common.h
+@@ -14,9 +14,9 @@
+ #ifndef SCORE_MW_LOG_COMMON_H
+ #define SCORE_MW_LOG_COMMON_H
+ 
++#include <ratio>
+ #include <string_view>
+-#include <typeindex>
+-#include <unordered_map>
++#include <type_traits>
+ 
+ namespace score
+ {
+@@ -25,25 +25,91 @@ namespace mw
+ namespace log
+ {
+ 
+-namespace detail
+-{
+-using PeriodSuffixMap = std::unordered_map<std::type_index, std::string_view>;
+-
+-extern const PeriodSuffixMap kPeriodToSuffix;
+-}  // namespace detail
+-
+ template <typename Period>
+ std::string_view DurationUnitSuffix() noexcept
+ {
+-    auto result = detail::kPeriodToSuffix.find(typeid(typename Period::type));
+-    if (result != detail::kPeriodToSuffix.end())  // LCOV_EXCL_BR_LINE : else branch cannot be reached
++    // Resolved at compile-time (no typeid/RTTI) so this also works with -fno-rtti toolchains.
++    using PeriodType = typename Period::type;
++    if constexpr (std::is_same_v<PeriodType, std::atto>)
++    {
++        return "as";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::femto>)
++    {
++        return "fs";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::pico>)
++    {
++        return "ps";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::nano>)
++    {
++        return "ns";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::micro>)
++    {
++        return "\u03bcs";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::milli>)
++    {
++        return "ms";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::centi>)
++    {
++        return "cs";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::deci>)
++    {
++        return "ds";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::ratio<1>>)
++    {
++        return "s";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::deca>)
++    {
++        return "das";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::hecto>)
++    {
++        return "hs";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::kilo>)
++    {
++        return "ks";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::mega>)
++    {
++        return "Ms";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::giga>)
++    {
++        return "Gs";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::tera>)
++    {
++        return "Ts";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::peta>)
++    {
++        return "Ps";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::exa>)
++    {
++        return "Es";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::ratio<60>>)
++    {
++        return "min";
++    }
++    else if constexpr (std::is_same_v<PeriodType, std::ratio<3600>>)
+     {
+-        return result->second;
++        return "h";
+     }
+     else
+     {
+         // should never reach here
+-        return std::string_view{"not support unit"};  // LCOV_EXCL_LINE : unreachable
++        return "not support unit";  // LCOV_EXCL_LINE : unreachable
+     }
+ }
+ 
+diff --git a/score/mw/log/log_common.cpp b/score/mw/log/log_common.cpp
+index 2610a63..a0ad4a2 100644
+--- a/score/mw/log/log_common.cpp
++++ b/score/mw/log/log_common.cpp
+@@ -11,43 +11,3 @@
+  * SPDX-License-Identifier: Apache-2.0
+  ********************************************************************************/
+ #include "score/mw/log/log_common.h"
+-
+-#include <ratio>
+-
+-namespace score
+-{
+-namespace mw
+-{
+-namespace log
+-{
+-namespace detail
+-{
+-// Suppress Coverity warning because:
+-// 1. 'constexpr' cannot be used with std::unordered_map.
+-// 2. Defining it as a local variable does not resolve the Coverity warning.
+-// 3. Converting to `if-else` statements would introduce complexity and trigger complexity warnings.
+-// coverity[autosar_cpp14_a3_3_2_violation]
+-const PeriodSuffixMap kPeriodToSuffix = {{typeid(std::atto::type), "as"},
+-                                         {typeid(std::femto::type), "fs"},
+-                                         {typeid(std::pico::type), "ps"},
+-                                         {typeid(std::nano::type), "ns"},
+-                                         {typeid(std::micro::type), "μs"},
+-                                         {typeid(std::milli::type), "ms"},
+-                                         {typeid(std::centi::type), "cs"},
+-                                         {typeid(std::deci::type), "ds"},
+-                                         {typeid(std::ratio<1>::type), "s"},
+-                                         {typeid(std::deca::type), "das"},
+-                                         {typeid(std::hecto::type), "hs"},
+-                                         {typeid(std::kilo::type), "ks"},
+-                                         {typeid(std::mega::type), "Ms"},
+-                                         {typeid(std::giga::type), "Gs"},
+-                                         {typeid(std::tera::type), "Ts"},
+-                                         {typeid(std::peta::type), "Ps"},
+-                                         {typeid(std::exa::type), "Es"},
+-                                         {typeid(std::ratio<60>::type), "min"},
+-                                         {typeid(std::ratio<3600>::type), "h"}};
+-}  // namespace detail
+-
+-}  // namespace log
+-}  // namespace mw
+-}  // namespace score

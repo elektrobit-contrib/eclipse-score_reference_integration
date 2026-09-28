@@ -1,0 +1,125 @@
+diff --git a/score/launch_manager/src/daemon/src/common/identifier_hash.hpp b/score/launch_manager/src/daemon/src/common/identifier_hash.hpp
+index 67aec10..ca7cc8c 100644
+--- a/score/launch_manager/src/daemon/src/common/identifier_hash.hpp
++++ b/score/launch_manager/src/daemon/src/common/identifier_hash.hpp
+@@ -25,6 +25,27 @@
+ namespace score::mw::lifecycle
+ {
+ 
++namespace detail
++{
++// Some libc++ builds are configured without threading support (_LIBCPP_HAS_THREADS == 0), in which case
++// std::mutex is not declared at all. Fall back to a no-op mutex with the same Lockable interface so
++// std::lock_guard keeps working on such single-threaded targets.
++#if !defined(_LIBCPP_VERSION) || (defined(_LIBCPP_HAS_THREADS) && _LIBCPP_HAS_THREADS)
++using RegistryMutex = std::mutex;
++#else
++class RegistryMutex
++{
++  public:
++    void lock() noexcept {}
++    void unlock() noexcept {}
++    bool try_lock() noexcept
++    {
++        return true;
++    }
++};
++#endif
++}  // namespace detail
++
+ /// @file identifier_hash.hpp
+ /// @brief This file contains the declaration of the IdentifierHash class,
+ ///        which is used to store an identifier in implementation defined format.
+@@ -132,7 +153,7 @@ class IdentifierHash final
+ 
+     /// @brief Returns the mutex protecting the static registry from concurrent access.
+     /// @return A reference to the static mutex guarding get_registry().
+-    static std::mutex& get_registry_mutex();
++    static detail::RegistryMutex& get_registry_mutex();
+ 
+   private:
+     /// internal representation of the ID, that was passed in constructor
+@@ -154,7 +175,7 @@ class IdentifierHash final
+ /// @return A reference to the output stream.
+ inline std::ostream& operator<<(std::ostream& stream, const IdentifierHash& id_hash) noexcept(false)
+ {
+-    const std::lock_guard<std::mutex> lock(IdentifierHash::get_registry_mutex());
++    const std::lock_guard<detail::RegistryMutex> lock(IdentifierHash::get_registry_mutex());
+     const auto& reg = IdentifierHash::get_registry();
+     const auto it = reg.find(id_hash.data());
+     if (it != reg.end())
+@@ -194,7 +215,7 @@ namespace score::mw::lifecycle
+ inline score::mw::log::LogStream& operator<<(score::mw::log::LogStream& stream, const IdentifierHash& id_hash) noexcept(
+     false)
+ {
+-    const std::lock_guard<std::mutex> lock(IdentifierHash::get_registry_mutex());
++    const std::lock_guard<detail::RegistryMutex> lock(IdentifierHash::get_registry_mutex());
+     const auto& reg = IdentifierHash::get_registry();
+     const auto it = reg.find(id_hash.data());
+     if (it != reg.end())
+diff --git a/score/launch_manager/src/daemon/src/common/identifier_hash.cpp b/score/launch_manager/src/daemon/src/common/identifier_hash.cpp
+index c6d9b14..ec82b0c 100644
+--- a/score/launch_manager/src/daemon/src/common/identifier_hash.cpp
++++ b/score/launch_manager/src/daemon/src/common/identifier_hash.cpp
+@@ -82,14 +82,14 @@ std::size_t Fnv1aHash(std::string_view data) noexcept
+ IdentifierHash::IdentifierHash(const std::string& id)
+ {
+     hash_id_ = Fnv1aHash(id);
+-    const std::lock_guard<std::mutex> lock(get_registry_mutex());
++    const std::lock_guard<detail::RegistryMutex> lock(get_registry_mutex());
+     get_registry()[hash_id_] = id;
+ }
+ 
+ IdentifierHash::IdentifierHash(std::string_view id)
+ {
+     hash_id_ = Fnv1aHash(id);
+-    const std::lock_guard<std::mutex> lock(get_registry_mutex());
++    const std::lock_guard<detail::RegistryMutex> lock(get_registry_mutex());
+     get_registry()[hash_id_] = id;
+ }
+ 
+@@ -97,7 +97,7 @@ IdentifierHash::IdentifierHash(const char* id)
+ {
+     const std::string_view sv = (id != nullptr) ? std::string_view(id) : std::string_view("");
+     hash_id_ = Fnv1aHash(sv);
+-    const std::lock_guard<std::mutex> lock(get_registry_mutex());
++    const std::lock_guard<detail::RegistryMutex> lock(get_registry_mutex());
+     get_registry()[hash_id_] = sv;
+ }
+ 
+@@ -129,7 +129,7 @@ bool IdentifierHash::operator<(const IdentifierHash& other) const
+ IdentifierHash::IdentifierHash()
+ {
+     hash_id_ = Fnv1aHash(std::string_view(""));
+-    const std::lock_guard<std::mutex> lock(get_registry_mutex());
++    const std::lock_guard<detail::RegistryMutex> lock(get_registry_mutex());
+     get_registry()[hash_id_] = "";
+ }
+ 
+@@ -145,11 +145,11 @@ std::unordered_map<std::size_t, std::string>& IdentifierHash::get_registry()
+     return registry;
+ }
+ 
+-std::mutex& IdentifierHash::get_registry_mutex()
++detail::RegistryMutex& IdentifierHash::get_registry_mutex()
+ {
+     /// Static mutex protecting the registry from concurrent access, since IdentifierHash
+     /// instances are constructed and their string representation is read from multiple threads.
+-    static std::mutex registry_mutex;
++    static detail::RegistryMutex registry_mutex;
+     return registry_mutex;
+ }
+ 
+diff --git a/score/launch_manager/src/daemon/src/common/identifier_hash_UT.cpp b/score/launch_manager/src/daemon/src/common/identifier_hash_UT.cpp
+index 36cddc3..127e755 100644
+--- a/score/launch_manager/src/daemon/src/common/identifier_hash_UT.cpp
++++ b/score/launch_manager/src/daemon/src/common/identifier_hash_UT.cpp
+@@ -81,7 +81,7 @@ TEST_F(IdentifierHashTest, IdentifierHash_invalid_hash_no_string_representation)
+ 
+     // Clear registry to simulate missing entry
+     {
+-        const std::lock_guard<std::mutex> lock(IdentifierHash::get_registry_mutex());
++        const std::lock_guard<score::mw::lifecycle::detail::RegistryMutex> lock(IdentifierHash::get_registry_mutex());
+         IdentifierHash::get_registry().clear();
+     }
+ 

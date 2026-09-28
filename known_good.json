@@ -2,12 +2,13 @@
     "modules": {
         "target_sw": {
             "score_baselibs": {
-                "repo": "https://github.com/eclipse-score/baselibs.git",
+                "repo": "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_baselibs.git",
                 "bazel_patches": [
                     "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
                     "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
                     "//patches/baselibs:005-rename-manual-verification-report-id.patch",
-                    "//patches/baselibs:006-include-cpp-style-guide-in-toctree.patch"
+                    "//patches/baselibs:006-include-cpp-style-guide-in-toctree.patch",
+                    "//patches/baselibs:007-fix-throw-exceptions-disabled.patch"
                 ],
                 "metadata": {
                     "code_root_path": "//score/...",
@@ -26,7 +27,7 @@
                         "cpp"
                     ]
                 },
-                "hash": "8f58bd34fb5218ddd909f87cadc3d7f17ca38ef7"
+                "hash": "a8c531642170e3ee4d40b62ef41def53d3e5b7fc"
             },
             "score_communication": {
                 "repo": "https://github.com/eclipse-score/communication.git",
@@ -108,6 +109,9 @@
             },
             "score_lifecycle": {
                 "repo": "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_lifecycle.git",
+                "bazel_patches": [
+                    "//patches/lifecycle:001-identifier-hash-no-threads.patch"
+                ],
                 "metadata": {
                     "code_root_path": "//score/...",
                     "extra_test_config": [],
@@ -115,7 +119,7 @@
                         "//score/health_monitor/src/rust:miri_tests"
                     ]
                 },
-                "hash": "4cab6a7ff439802e1cd1c29e3e82e6b4d51399fe"
+                "hash": "b8ef886eb4093c79d830093cd4943a320c83c528"
             },
             "score_logging": {
                 "repo": "https://github.com/eclipse-score/logging.git",
@@ -188,13 +192,6 @@
             "score_itf": {
                 "repo": "https://github.com/eclipse-score/itf.git",
                 "hash": "38ae9a3dd98ccc7434e1f8b57ca4a3d2bac82e2f"
-            },
-            "score_someip_gateway": {
-                "repo": "https://github.com/eclipse-score/inc_someip_gateway.git",
-                "bazel_patches": [
-                    "//patches/someip_gateway:001-disable-static-linking-for-shared-serializer.patch"
-                ],
-                "hash": "10473f32a2cc4469a7351ceabea126345e4073ac"
             },
             "score_tooling": {
                 "repo": "https://github.com/eclipse-score/tooling.git",

@@ -17,15 +17,16 @@
 bazel_dep(name = "score_baselibs")
 git_override(
     module_name = "score_baselibs",
-    commit = "8f58bd34fb5218ddd909f87cadc3d7f17ca38ef7",
+    commit = "a8c531642170e3ee4d40b62ef41def53d3e5b7fc",
     patch_strip = 1,
     patches = [
         "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
         "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
         "//patches/baselibs:005-rename-manual-verification-report-id.patch",
         "//patches/baselibs:006-include-cpp-style-guide-in-toctree.patch",
+        "//patches/baselibs:007-fix-throw-exceptions-disabled.patch",
     ],
-    remote = "https://github.com/eclipse-score/baselibs.git",
+    remote = "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_baselibs.git",
 )
 
 bazel_dep(name = "score_communication")
@@ -71,7 +72,11 @@ git_override(
 bazel_dep(name = "score_lifecycle")
 git_override(
     module_name = "score_lifecycle",
-    commit = "4cab6a7ff439802e1cd1c29e3e82e6b4d51399fe",
+    commit = "b8ef886eb4093c79d830093cd4943a320c83c528",
+    # patch_strip = 1,
+    # patches = [
+    #     "//patches/lifecycle:001-identifier-hash-no-threads.patch",
+    # ],
     remote = "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_lifecycle.git",
 )
 
