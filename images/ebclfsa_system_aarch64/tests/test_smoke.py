@@ -24,12 +24,6 @@ def test_control_daemon_is_running(target):
     assert exit_code == 0, f"control_daemon is not running: {output}"
 
 
-def test_cpp_supervised_app_is_running(target):
-    exit_code, output = target.execute("pidof cpp_supervised_app")
-
-    assert exit_code == 0, f"cpp_supervised_app is not running: {output}"
-
-
 def test_gatewayd_help(target):
     # score_com_serializer.so is loaded by gatewayd at runtime and is not on the
     # default library search path, so it must be pointed to via LD_LIBRARY_PATH.

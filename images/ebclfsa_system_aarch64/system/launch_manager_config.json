@@ -62,24 +62,6 @@
                 }
             }
         },
-        "cpp_supervised_app": {
-            "component_properties": {
-                "binary_name": "cpp_supervised_app",
-                "application_profile": {
-                    "application_type": "Reporting_And_Supervised"
-                },
-                "depends_on": ["state_manager"],
-                "process_arguments": [
-                    "-d50"
-                ]
-            },
-            "deployment_config": {
-                "environmental_variables": {
-                    "PROCESSIDENTIFIER": "cpp_supervised_app",
-                    "IDENTIFIER": "cpp_supervised_app"
-                }
-            }
-        },
         "kill_launch_manager": {
             "description": "One-shot component that terminates the Launch Manager itself",
             "component_properties": {
@@ -102,8 +84,8 @@
     },
     "run_targets": {
         "Startup": {
-            "description": "Start the supervised C++ application",
-            "depends_on": ["cpp_supervised_app", "state_manager"]
+            "description": "Start the State Manager",
+            "depends_on": ["state_manager"]
         }
     },
     "initial_run_target": "Startup",
@@ -111,7 +93,7 @@
         "evaluation_cycle": 0.5
     },
     "fallback_run_target": {
-        "description": "Stop the supervised application and shut down the Launch Manager",
+        "description": "Shut down the Launch Manager",
         "depends_on": [
             "kill_launch_manager"
         ],

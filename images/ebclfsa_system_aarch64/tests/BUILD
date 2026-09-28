@@ -32,24 +32,3 @@ py_itf_test(
     ],
     tags = ["exclusive"],
 )
-
-py_itf_test(
-    name = "itf_fallback_run_target",
-    srcs = [
-        "test_fallback_run_target.py",
-    ],
-    args = [
-        "--qemu-config=$(location //images/ebclfsa_system_aarch64:qemu_config)",
-        "--qemu-kernel=$(location //images/ebclfsa_system_aarch64:kernel)",
-        "--qemu-rootfs=$(location //images/ebclfsa_system_aarch64:rootfs)",
-    ],
-    data = [
-        "//images/ebclfsa_system_aarch64:qemu_config",
-        "//images/ebclfsa_system_aarch64:kernel",
-        "//images/ebclfsa_system_aarch64:rootfs",
-    ],
-    plugins = [
-        "@score_itf//score/itf/plugins:qemu_plugin",
-    ],
-    tags = ["exclusive"],
-)
