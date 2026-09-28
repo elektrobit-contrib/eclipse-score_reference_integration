@@ -12,7 +12,4 @@
 # SPDX-License-Identifier: Apache-2.0
 # *******************************************************************************
 
-cd /system/data/system || exit 1
-CFL_ENABLE_SIM=1
-export CFL_ENABLE_SIM
-exec /system/bin/launch_manager
+ut-client -a 127.0.0.1 -d hi -c app-start common/hi/process-control/app-starter 'path=/system/bin/launch_manager'

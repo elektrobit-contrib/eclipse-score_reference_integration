@@ -119,7 +119,7 @@
                         "//score/health_monitor/src/rust:miri_tests"
                     ]
                 },
-                "hash": "b8ef886eb4093c79d830093cd4943a320c83c528"
+                "hash": "412192dc1631fd9537aa18afdaa2f8e7626feccd"
             },
             "score_logging": {
                 "repo": "https://github.com/eclipse-score/logging.git",
