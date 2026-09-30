@@ -71,7 +71,7 @@
                     "is_self_terminating": true
                 },
                 "process_arguments": [
-                    "launch_manager"
+                    "hi_app"
                 ],
                 "ready_condition": {
                     "process_state": "Terminated"

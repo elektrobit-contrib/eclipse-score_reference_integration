@@ -72,7 +72,7 @@ git_override(
 bazel_dep(name = "score_lifecycle")
 git_override(
     module_name = "score_lifecycle",
-    commit = "412192dc1631fd9537aa18afdaa2f8e7626feccd",
+    commit = "317e15d64e03b8b33926773bcdb5181621d6fbea",
     # patch_strip = 1,
     # patches = [
     #     "//patches/lifecycle:001-identifier-hash-no-threads.patch",
