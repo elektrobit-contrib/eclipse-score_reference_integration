@@ -1,7 +1,7 @@
-NAME = launch-manager
+NAME = score-launch-manager
 
-COMMAND = /usr/bin/start-launch-manager.sh
+COMMAND = /system/bin/launch_manager
 
+PROVIDES = ntptime:wait
+DEPENDS = @provided:network
 RESPAWN = NO
-DEPENDS = ""
-RESPAWN_RETRIES = 3
