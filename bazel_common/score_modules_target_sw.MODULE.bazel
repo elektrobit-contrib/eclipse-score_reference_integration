@@ -26,7 +26,7 @@ git_override(
         "//patches/baselibs:006-include-cpp-style-guide-in-toctree.patch",
         "//patches/baselibs:007-fix-throw-exceptions-disabled.patch",
     ],
-    remote = "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_baselibs.git",
+    remote = "https://github.com/elektrobit-contrib/eclipse-score_baselibs.git",
 )
 
 bazel_dep(name = "score_communication")
@@ -77,7 +77,7 @@ git_override(
     # patches = [
     #     "//patches/lifecycle:001-identifier-hash-no-threads.patch",
     # ],
-    remote = "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_lifecycle.git",
+    remote = "https://github.com/elektrobit-contrib/eclipse-score_inc_lifecycle.git",
 )
 
 bazel_dep(name = "score_logging")

@@ -2,7 +2,7 @@
     "modules": {
         "target_sw": {
             "score_baselibs": {
-                "repo": "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_baselibs.git",
+                "repo": "https://github.com/elektrobit-contrib/eclipse-score_baselibs.git",
                 "bazel_patches": [
                     "//patches/baselibs:001-restore-trace-library-mock-visibility.patch",
                     "//patches/baselibs:002-restore-qnx8-poll-workaround.patch",
@@ -108,7 +108,7 @@
                 "hash": "394b232a8db7fb77db0ff16e9c26ec31c7759efd"
             },
             "score_lifecycle": {
-                "repo": "git@gitext.elektrobitautomotive.com:CodeHub/eclipse-score_lifecycle.git",
+                "repo": "https://github.com/elektrobit-contrib/eclipse-score_inc_lifecycle.git",
                 "bazel_patches": [
                     "//patches/lifecycle:001-identifier-hash-no-threads.patch"
                 ],
